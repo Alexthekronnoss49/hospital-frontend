@@ -1,0 +1,47 @@
+<div class="container-fluid">
+    <h2>Usuarios</h2>
+    <div class="d-flex justify.content-between mb-3">
+        <button class="btn btn-success">
+            <i class="fa-solid fa-plus"></i>
+            Registrar usuario
+        </button>
+    </div>
+
+    <table class="table table-striped table-bordered mt-3">
+        <thead>
+            <tr style="text-align: center;">
+                <th scope="col">#</th>
+                <th scope="col">username</th>
+                <th scope="col">Roles</th>
+                <th scope="col">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="text-align: center;" *ngFor="let usuario of usuarios; let i = index">
+                <td>{{ i + 1}}</td>
+                <td>{{ usuario.username }}</td>
+                <td>
+                    <span *ngFor="let rol of usuario.roles" class="badge bg-primary me-1">
+                        {{transformarRol(rol)}}
+                    </span>
+                </td>
+                <td>
+                    <button class="btn btn-danger btn-sm" (click)="elimnarUsuario(usuario.username)">
+                        <i class="fa fa-trash"></i>
+                    </button>
+                </td>
+            </tr>
+
+           <!--  <tr style="text-align: center;">
+                <td>1</td>
+                <td>admin</td>
+                <td>ADMIN</td>
+            </tr>
+            <tr style="text-align: center;">
+                <td>2</td>
+                <td>usuario</td>
+                <td>USER</td>
+            </tr> -->
+        </tbody>
+    </table>
+</div>
